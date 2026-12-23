@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorium Peluang</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1e2352; --mute:#545d88; --blue:#3b63f3; --violet:#7c4dea; --cyan:#0891b2; --hot:#7c4dea; --sim:#0891b2; --line:#c3cdf0;
+  --glass:rgba(255,255,255,.58); --edge:rgba(255,255,255,.9); --shadow:0 12px 34px rgba(62,72,160,.13); color-scheme:light }
+* { box-sizing:border-box }
+html { scroll-behavior:smooth; scroll-padding-top:185px }
+body { margin:0; min-height:100vh; color:var(--ink); font:15px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;
+  background: radial-gradient(circle at 8% 12%,#bfe9fb 0,transparent 38%), radial-gradient(circle at 92% 18%,#ddd0ff 0,transparent 40%),
+  radial-gradient(circle at 50% 92%,#cbd8ff 0,transparent 45%), #f6f8ff; background-attachment:fixed }
+.glass, .box, .top { background:var(--glass); border:1px solid var(--edge); box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%) }
+.top { position:sticky; top:10px; z-index:20; max-width:1240px; margin:10px auto 0; width:calc(100% - 24px); border-radius:24px; padding:12px 16px }
+.bar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap }
+.brand { font-weight:800; font-size:1.15rem; display:flex; align-items:center; gap:10px }
+.brand i { width:30px; height:30px; border-radius:10px; background:linear-gradient(135deg,#22d3ee,var(--blue),var(--violet)) }
+.links a { color:var(--mute); text-decoration:none; font-weight:700; padding:6px 12px; border-radius:99px; display:inline-block }
+.links a:hover { background:#fff; color:var(--blue) }
+#menu { display:flex; gap:8px; overflow-x:auto; padding:10px 2px 2px }
+#menu button { flex:1 0 118px; border:1px solid var(--edge); background:rgba(255,255,255,.5); border-radius:16px; padding:7px 10px; cursor:pointer; color:var(--ink); font:700 .85rem 'Plus Jakarta Sans',sans-serif; text-align:left }
+#menu small { display:block; font-weight:500; color:var(--mute) }
+#menu svg { width:100%; height:22px; fill:none; stroke:var(--blue); stroke-width:2 }
+#menu button[aria-pressed=true] { background:linear-gradient(130deg,var(--blue),var(--violet)); color:#fff; box-shadow:0 8px 18px rgba(92,80,235,.32) }
+#menu button[aria-pressed=true] small { color:#fff }
+#menu button[aria-pressed=true] svg { stroke:#fff }
+.wrap { max-width:1240px; margin:auto; padding:22px 12px 40px }
+h1 { font-size:clamp(1.8rem,4.5vw,3rem); line-height:1.1; letter-spacing:-.03em; margin:6px 0 }
+.lead { color:var(--mute); margin:0 0 20px; max-width:65ch }
+h2 { font-size:1.05rem; margin:0 0 10px }
+.grid { display:grid; grid-template-columns:330px minmax(0,1fr); gap:20px; align-items:start }
+.box { border-radius:22px; padding:20px; margin-bottom:20px; min-width:0 }
+.duo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px }
+.result { background:linear-gradient(125deg,rgba(59,99,243,.93),rgba(124,77,234,.9)); color:#fff }
+.ans { font-size:clamp(1.5rem,3vw,2.1rem); font-weight:800; overflow-wrap:anywhere }
+label { display:block; font-weight:700; font-size:.83rem; margin:12px 0 4px }
+input, select, textarea { width:100%; font:inherit; color:var(--ink); background:rgba(255,255,255,.8); border:1px solid var(--line); border-radius:12px; padding:9px 12px }
+.act { font:700 .9rem 'Plus Jakarta Sans',sans-serif; border:1px solid transparent; border-radius:99px; padding:10px 18px; margin:14px 8px 0 0; cursor:pointer; color:#fff; background:linear-gradient(120deg,var(--blue),var(--violet)); box-shadow:0 6px 16px rgba(76,86,230,.28) }
+.alt { background:#fff; color:var(--blue); border-color:var(--line); box-shadow:none }
+button:disabled { opacity:.55; cursor:wait }
+:focus-visible { outline:3px solid var(--cyan); outline-offset:2px }
+.scroll { overflow-x:auto }
+.formula { font:1.25rem 'Source Serif 4',Georgia,serif; white-space:nowrap; text-align:center; padding:8px 0 }
+.f { display:inline-block; vertical-align:middle; text-align:center; margin:0 3px }
+.f > i { display:block; font-style:normal; padding:0 5px }
+.f > i + i { border-top:1.5px solid }
+#chart, #cdf { width:100%; height:auto; display:block; background:rgba(255,255,255,.66); border-radius:16px }
+#chart text, #cdf text { fill:var(--mute); font-size:12px }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums }
+th, td { padding:6px 10px; text-align:right; border-bottom:1px solid var(--line) }
+th { position:sticky; top:0; background:#eef1ff }
+.tbl { max-height:300px; overflow:auto; margin-top:12px; border-radius:12px }
+#steps { list-style:none; counter-reset:s; padding:0; margin:0; font-family:'Source Serif 4',Georgia,serif; font-size:1.05rem }
+#steps li { counter-increment:s; position:relative; background:rgba(255,255,255,.68); border-radius:14px; padding:11px 14px 11px 52px; margin-bottom:8px; overflow-x:auto }
+#steps li::before { content:counter(s); position:absolute; left:12px; top:11px; width:27px; height:27px; border-radius:50%; background:#e4e8ff; color:var(--blue); font:800 .8rem/27px 'Plus Jakarta Sans',sans-serif; text-align:center }
+.ai { background:linear-gradient(135deg,rgba(214,244,253,.75),rgba(235,226,255,.75)) }
+.out { white-space:pre-wrap; overflow-wrap:anywhere }
+.err { color:#b4234f; font-weight:700; margin:8px 0 0 }
+@media (max-width:960px) { .grid { grid-template-columns:minmax(0,1fr) } aside { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px } }
+@media (max-width:640px) {
+  html { scroll-padding-top:12px }
+  .top { position:static }
+  .links a { padding:4px 8px }
+  aside, .duo { display:block }
+  .box { padding:15px; border-radius:18px }
+  .act { width:100%; margin-right:0 }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><i aria-hidden="true"></i>Laboratorium Peluang</div>
+    <nav class="links" aria-label="Bagian halaman"><a href="#parameter">Parameter</a><a href="#grafik">Grafik</a><a href="#langkah">Langkah</a><a href="#fitur-ai">AI</a></nav>
+  </div>
+  <nav id="menu" aria-label="Pilih distribusi"></nav>
+</header>
+
+<div class="wrap">
+  <h1>Lihat bentuk peluangnya</h1>
+  <p class="lead">Pilih distribusi, isi parameter, lalu bandingkan hitungan teori dengan ribuan sampel simulasi.</p>
+  <div class="grid">
+    <aside id="parameter">
+      <section class="box"><h2 id="name"></h2><p id="desc"></p><div id="form"></div><button class="act" id="calc">Hitung</button><p class="err" id="err" role="alert"></p></section>
+      <section class="box ai" id="storyBox"><h2>Punya soal cerita?</h2><textarea id="story" rows="5" aria-label="Soal cerita" placeholder="Contoh: Rata-rata 4 panggilan per jam. Berapa peluang lebih dari 6 panggilan?"></textarea><button class="act" id="solve">Isi formulir dengan AI</button><p id="storyNote" aria-live="polite"></p></section>
+    </aside>
+
+    <main>
+      <div class="duo">
+        <section class="box result"><h2>Hasil</h2><div class="ans" id="ans" aria-live="polite"></div></section>
+        <section class="box"><h2>Rumus</h2><div class="scroll formula" id="formula"></div></section>
+      </div>
+      <section class="box" id="grafik">
+        <h2>Distribusi dan simulasi</h2>
+        <svg id="chart" viewBox="0 0 700 300" role="img" aria-label="Diagram distribusi"></svg>
+        <button class="act" id="run">Jalankan simulasi</button><button class="act alt" id="reset">Ulangi</button>
+        <p id="stat">Ungu menunjukkan peluang yang dicari, cyan menunjukkan hasil simulasi.</p>
+      </section>
+      <section class="box"><h2>Fungsi kumulatif (CDF)</h2><svg id="cdf" viewBox="0 0 700 300" role="img" aria-label="Grafik CDF"></svg><div class="tbl" id="tabel"></div></section>
+      <section class="box" id="langkah"><h2>Penyelesaian langkah demi langkah</h2><ol id="steps"></ol></section>
+      <section class="box ai" id="fitur-ai">
+        <h2>Rangkuman dan studi kasus</h2>
+        <p id="count"></p>
+        <button class="act" id="ai">Buat rangkuman dan soal</button><button class="act alt" id="clear">Hapus riwayat</button>
+        <p id="aiNote"></p>
+        <div class="out" id="aiOut" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<script>const M={{ menu|tojson }};</script>
+<script src="/static/app.js"></script>
+</body>
+</html>
